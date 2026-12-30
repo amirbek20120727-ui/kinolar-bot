@@ -26,7 +26,7 @@ waiting_for_video = {}
 
 @bot.message_handler(commands=["start"])
 def start(message):
-    bot.reply_to(message, "🎬 Salom! Kino nomini yozing.")
+    bot.reply_to(message, "🎌 Salom! Anime nomini yozing.")
 
 @bot.message_handler(commands=["add"])
 def add(message):
@@ -34,7 +34,7 @@ def add(message):
         bot.reply_to(message, "Bu buyruq faqat admin uchun.")
         return
     waiting_for_title.add(message.chat.id)
-    bot.reply_to(message, "Kino nomini yuboring.")
+    bot.reply_to(message, "Anime nomini yuboring.")
 
 @bot.message_handler(commands=["cancel"])
 def cancel(message):
@@ -47,12 +47,12 @@ def get_title(message):
     title = message.text.strip()
     waiting_for_title.discard(message.chat.id)
     waiting_for_video[message.chat.id] = title
-    bot.reply_to(message, "Endi shu kinoning videosini yuboring.")
+    bot.reply_to(message, "Endi shu snimeni videosini yuboring.")
 
 @bot.message_handler(content_types=["video"])
 def save_video(message):
     if message.from_user.id != ADMIN_ID:
-        bot.reply_to(message, "Kino qo‘shish faqat admin uchun.")
+        bot.reply_to(message, "Anime qo‘shish faqat admin uchun.")
         return
 
     title = waiting_for_video.get(message.chat.id)
